@@ -1,13 +1,15 @@
-# Github Portfolio Generator
+# Alex Lavallee's portfolio
 
-<img src="https://github.com/lavalleeale/portfolio/blob/main/preview.png?raw=true" width="500" />
+Next.js (pages router) and Tailwind CSS site for [lavallee.one](https://lavallee.one).
 
-## What is this?
+- Site copy, links, and the project list live in `data/site.ts`.
+- Blog posts are markdown files in `_posts/` (front matter: `title`, `date` as a millisecond timestamp).
+- Star counts are fetched from the GitHub API at build time. Setting `PAT` is optional and only raises the rate limit. If the request fails, the values in `data/site.ts` are used.
 
-This is a NextJS app that will automatically generate a portfolio website from any users public github repositories
+## Development
 
-## Getting Started
-
-1. Clone repository locally
-2. run `yarn install` to install dependancies
-3. create `.env` file containing `PAT=GITHUB_TOKEN` replacing GITHUB_TOKEN with a github personal access token
+```sh
+yarn install
+yarn dev
+yarn build
+```

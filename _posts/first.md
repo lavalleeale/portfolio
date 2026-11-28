@@ -5,7 +5,7 @@ date: 1746851401215
 
 ## What is here?
 
-This portfolio gets automatically generated from my github, so anything that is not there or I did not specify to be included will not be here.
+This portfolio highlights a selection of my projects, so plenty of what I have worked on is not listed here.
 
 ## What is not here?
 
