@@ -15,7 +15,10 @@ export default function Home({ projects }: { projects: Project[] }) {
 
       <section className="pb-16 pt-16 sm:pb-20 sm:pt-24">
         <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          <span
+            className="h-2 w-2 rounded-full bg-emerald-500"
+            aria-hidden="true"
+          />
           Open to internships and SWE roles
         </p>
         <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
@@ -41,15 +44,22 @@ export default function Home({ projects }: { projects: Project[] }) {
         </div>
       </section>
 
-      <section id="projects" aria-labelledby="projects-heading" className="py-8">
+      <section
+        id="projects"
+        aria-labelledby="projects-heading"
+        className="py-8"
+      >
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2
+              id="projects-heading"
+              className="text-2xl font-bold tracking-tight sm:text-3xl"
+            >
               Projects
             </h2>
             <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-              A selection of things I&apos;ve built, from mobile apps to
-              smart contracts to systems tools.
+              A selection of things I&apos;ve built, from mobile apps to smart
+              contracts to systems tools.
             </p>
           </div>
         </div>
@@ -72,7 +82,10 @@ export default function Home({ projects }: { projects: Project[] }) {
       </section>
 
       <section id="about" aria-labelledby="about-heading" className="py-16">
-        <h2 id="about-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2
+          id="about-heading"
+          className="text-2xl font-bold tracking-tight sm:text-3xl"
+        >
           About
         </h2>
         <div className="mt-6 grid gap-10 lg:grid-cols-5">
@@ -90,18 +103,19 @@ export default function Home({ projects }: { projects: Project[] }) {
               , the open-source grading platform used by many universities,
               where I work on the TA grading interface and on larger
               architectural improvements.{" "}
-              <Link href="/blog/submitty">
-                <a className="font-medium text-indigo-700 underline underline-offset-4 dark:text-indigo-300">
-                  Read about my first year with it
-                </a>
+              <Link
+                href="/blog/submitty"
+                className="font-medium text-indigo-700 underline underline-offset-4 dark:text-indigo-300"
+              >
+                Read about my first year with it
               </Link>
               .
             </p>
             <p>
-              Outside of class I build things I find interesting: an iOS
-              client for Lemmy, zero-knowledge smart contracts, networking
-              tools in Go, and NixOS setups. I&apos;m especially interested in
-              AI, cryptography, and systems.
+              Outside of class I build things I find interesting: an iOS client
+              for Lemmy, zero-knowledge smart contracts, networking tools in Go,
+              and NixOS setups. I&apos;m especially interested in AI,
+              cryptography, and systems.
             </p>
             <p>
               I&apos;m looking for internships and software engineering roles.
@@ -135,12 +149,15 @@ export default function Home({ projects }: { projects: Project[] }) {
         aria-labelledby="contact-heading"
         className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10"
       >
-        <h2 id="contact-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2
+          id="contact-heading"
+          className="text-2xl font-bold tracking-tight sm:text-3xl"
+        >
           Let&apos;s talk
         </h2>
         <p className="mt-3 max-w-xl text-zinc-600 dark:text-zinc-400">
-          I&apos;m looking for internships and SWE roles. The best way to
-          reach me is by email, and my DMs on X are open too.
+          I&apos;m looking for internships and SWE roles. The best way to reach
+          me is by email, and my DMs on X are open too.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a
@@ -162,6 +179,8 @@ export default function Home({ projects }: { projects: Project[] }) {
   );
 }
 
-export const getStaticProps: GetStaticProps<{ projects: Project[] }> = async () => ({
+export const getStaticProps: GetStaticProps<{
+  projects: Project[];
+}> = async () => ({
   props: { projects: await withStars(projects) },
 });

@@ -14,10 +14,11 @@ export default function BlogPost({ post }: { post: Post }) {
         path={`/blog/${post.slug}`}
         type="article"
       />
-      <Link href="/blog">
-        <a className="text-sm font-medium text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300">
-          ← All posts
-        </a>
+      <Link
+        href="/blog"
+        className="text-sm font-medium text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300"
+      >
+        ← All posts
       </Link>
       <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
         {post.title}
@@ -33,7 +34,9 @@ export default function BlogPost({ post }: { post: Post }) {
   );
 }
 
-export const getStaticProps: GetStaticProps<{ post: Post }> = async ({ params }) => ({
+export const getStaticProps: GetStaticProps<{ post: Post }> = async ({
+  params,
+}) => ({
   props: { post: getPost(params?.slug as string) },
 });
 

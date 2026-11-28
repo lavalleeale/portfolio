@@ -137,7 +137,16 @@ export const projects: Project[] = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["TypeScript", "Swift", "Go", "C++", "Python", "Solidity", "PHP"] },
-  { group: "Interests", items: ["AI", "Cryptography and zk", "Systems", "Developer tools"] },
-  { group: "Tools", items: ["Next.js", "SwiftUI", "NixOS", "Docker", "PostgreSQL", "Ansible"] },
+  {
+    group: "Languages",
+    items: ["TypeScript", "Swift", "Go", "C++", "Python", "Solidity", "PHP"],
+  },
+  {
+    group: "Interests",
+    items: ["AI", "Cryptography and zk", "Systems", "Developer tools"],
+  },
+  {
+    group: "Tools",
+    items: ["Next.js", "SwiftUI", "NixOS", "Docker", "PostgreSQL", "Ansible"],
+  },
 ];

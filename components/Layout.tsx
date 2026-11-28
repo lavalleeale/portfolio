@@ -21,17 +21,23 @@ export default function Layout({ children }: { children: ReactNode }) {
       </a>
       <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/80 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/80">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-5 py-3">
-          <Link href="/">
-            <a className="whitespace-nowrap text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
-              {site.name}
-            </a>
+          <Link
+            href="/"
+            className="whitespace-nowrap text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50"
+          >
+            {site.name}
           </Link>
-          <nav aria-label="Main" className="flex items-center gap-1 text-sm sm:gap-2">
+          <nav
+            aria-label="Main"
+            className="flex items-center gap-1 text-sm sm:gap-2"
+          >
             {nav.map((item) => (
-              <Link href={item.href} key={item.href}>
-                <a className="rounded-md px-2 py-1.5 sm:px-2.5 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50">
-                  {item.label}
-                </a>
+              <Link
+                href={item.href}
+                key={item.href}
+                className="rounded-md px-2 py-1.5 sm:px-2.5 text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-50"
+              >
+                {item.label}
               </Link>
             ))}
           </nav>
@@ -46,13 +52,24 @@ export default function Layout({ children }: { children: ReactNode }) {
             &copy; {new Date().getFullYear()} {site.name}
           </p>
           <div className="flex gap-5">
-            <a className="hover:text-zinc-900 dark:hover:text-zinc-50" href={site.github} rel="noreferrer">
+            <a
+              className="hover:text-zinc-900 dark:hover:text-zinc-50"
+              href={site.github}
+              rel="noreferrer"
+            >
               GitHub
             </a>
-            <a className="hover:text-zinc-900 dark:hover:text-zinc-50" href={site.x} rel="noreferrer">
+            <a
+              className="hover:text-zinc-900 dark:hover:text-zinc-50"
+              href={site.x}
+              rel="noreferrer"
+            >
               X
             </a>
-            <a className="hover:text-zinc-900 dark:hover:text-zinc-50" href={`mailto:${site.email}`}>
+            <a
+              className="hover:text-zinc-900 dark:hover:text-zinc-50"
+              href={`mailto:${site.email}`}
+            >
               Email
             </a>
           </div>

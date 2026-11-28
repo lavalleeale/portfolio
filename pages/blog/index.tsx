@@ -20,18 +20,19 @@ export default function Blog({ posts }: { posts: PostSummary[] }) {
       <ul className="mt-10 space-y-5">
         {posts.map((post) => (
           <li key={post.slug}>
-            <Link href={`/blog/${post.slug}`}>
-              <a className="block rounded-xl border border-zinc-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900">
-                <time className="text-sm text-zinc-500 dark:text-zinc-400">
-                  {formatDate(post.date)}
-                </time>
-                <h2 className="mt-1 text-xl font-semibold tracking-tight">
-                  {post.title}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {post.excerpt}
-                </p>
-              </a>
+            <Link
+              href={`/blog/${post.slug}`}
+              className="block rounded-xl border border-zinc-200 bg-white p-6 transition-shadow hover:shadow-md dark:border-zinc-800 dark:bg-zinc-900"
+            >
+              <time className="text-sm text-zinc-500 dark:text-zinc-400">
+                {formatDate(post.date)}
+              </time>
+              <h2 className="mt-1 text-xl font-semibold tracking-tight">
+                {post.title}
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                {post.excerpt}
+              </p>
             </Link>
           </li>
         ))}
@@ -40,6 +41,8 @@ export default function Blog({ posts }: { posts: PostSummary[] }) {
   );
 }
 
-export const getStaticProps: GetStaticProps<{ posts: PostSummary[] }> = async () => ({
+export const getStaticProps: GetStaticProps<{
+  posts: PostSummary[];
+}> = async () => ({
   props: { posts: getAllPosts() },
 });

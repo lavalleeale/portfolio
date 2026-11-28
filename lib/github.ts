@@ -7,7 +7,7 @@ import { Project } from "../data/site";
  */
 export async function withStars(
   projects: Project[],
-  owner = "lavalleeale"
+  owner = "lavalleeale",
 ): Promise<Project[]> {
   const headers: Record<string, string> = {
     Accept: "application/vnd.github.v3+json",
@@ -18,7 +18,7 @@ export async function withStars(
       try {
         const res = await fetch(
           `https://api.github.com/repos/${owner}/${project.repo}`,
-          { headers }
+          { headers },
         );
         if (!res.ok) return project;
         const data = await res.json();
@@ -27,6 +27,6 @@ export async function withStars(
       } catch {
         return project;
       }
-    })
+    }),
   );
 }

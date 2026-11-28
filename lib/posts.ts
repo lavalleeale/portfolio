@@ -48,8 +48,9 @@ export function getPost(slug: string): Post {
 export function getAllPosts(): PostSummary[] {
   return getPostSlugs()
     .map((slug) => {
-      const { content, ...summary } = getPost(slug);
-      return summary;
+      const post: Partial<Post> = getPost(slug);
+      delete post.content;
+      return post as PostSummary;
     })
     .sort((a, b) => b.date - a.date);
 }
