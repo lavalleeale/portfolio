@@ -1,60 +1,43 @@
-/* eslint-disable camelcase */
 import { GetStaticPaths, GetStaticProps } from "next";
-import Head from "next/head";
-import { getPostData, getPostSlugs } from "../../helpers/api";
-import { getInfo } from "../../helpers/getInfo";
+import Link from "next/link";
+import { Meta } from "../../components/Layout";
+import { formatDate } from "../../lib/format";
+import { getPost, getPostSlugs } from "../../lib/posts";
+import type { Post } from "../../lib/posts";
 
-type BlogItemProps = {
-  name: string;
-  post: {
-    title: string;
-    slug: string;
-    date: string;
-    content: string;
-  };
-};
-export default function Home({ post, name }: BlogItemProps) {
+export default function BlogPost({ post }: { post: Post }) {
   return (
-    <div>
-      <Head>
-        <meta name="description" content={`${name}'s Blog`} />
-        <title>Github Portfolio</title>
-      </Head>
-      <div className="w-3/4 !m-auto paper">
-        <p className="float-right">{new Date(post.date).toLocaleString()}</p>
-        <h2 className="text-3xl">{post.title}</h2>
-        <div
-          className="prose"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
-      </div>
-    </div>
+    <article className="mx-auto max-w-3xl pt-14">
+      <Meta
+        title={`${post.title} | Alex Lavallee`}
+        description={post.excerpt}
+        path={`/blog/${post.slug}`}
+        type="article"
+      />
+      <Link href="/blog">
+        <a className="text-sm font-medium text-indigo-700 underline-offset-4 hover:underline dark:text-indigo-300">
+          ← All posts
+        </a>
+      </Link>
+      <h1 className="mt-6 text-3xl font-bold tracking-tight sm:text-4xl">
+        {post.title}
+      </h1>
+      <time className="mt-2 block text-sm text-zinc-500 dark:text-zinc-400">
+        {formatDate(post.date)}
+      </time>
+      <div
+        className="prose prose-zinc mt-8 max-w-none dark:prose-invert prose-a:text-indigo-700 dark:prose-a:text-indigo-300 prose-headings:tracking-tight"
+        dangerouslySetInnerHTML={{ __html: post.content }}
+      />
+    </article>
   );
 }
-export const getStaticProps: GetStaticProps<BlogItemProps> = async ({
-  params,
-}) => {
-  const { name } = await getInfo();
 
-  return {
-    props: {
-      name,
-      post: getPostData((params.slug as string) + ".md", true),
-    },
-  };
-};
+export const getStaticProps: GetStaticProps<{ post: Post }> = async ({ params }) => ({
+  props: { post: getPost(params?.slug as string) },
+});
 
-export const getStaticPaths: GetStaticPaths = async () => {
-  const paths = getPostSlugs().map((slug) => {
-    return {
-      params: {
-        slug: slug.replace(/\.md$/, ""),
-      },
-    };
-  });
-
-  return {
-    paths,
-    fallback: false,
-  };
-};
+export const getStaticPaths: GetStaticPaths = async () => ({
+  paths: getPostSlugs().map((slug) => ({ params: { slug } })),
+  fallback: false,
+});

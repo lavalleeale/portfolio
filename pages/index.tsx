@@ -1,160 +1,174 @@
-/* eslint-disable camelcase */
 import { GetStaticProps } from "next";
-import Head from "next/head";
 import Link from "next/link";
-import PropTypes from "prop-types";
-import Collage from "../components/Collage";
-import Project from "../components/Project";
-import { fullRepo, getInfo, getRepoInfo } from "../helpers/getInfo";
+import { Meta } from "../components/Layout";
+import ProjectCard from "../components/ProjectCard";
+import { Project, projects, site, skills } from "../data/site";
+import { withStars } from "../lib/github";
 
-type HomeProps = {
-  name: string;
-  order: string;
-  repos: {
-    repo: fullRepo;
-    readme: string;
-    languages: string[];
-  }[];
-};
-export default function Home({ name, repos, order }: HomeProps) {
+const buttonBase =
+  "inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors";
+
+export default function Home({ projects }: { projects: Project[] }) {
   return (
-    <div>
-      <Head>
-        <meta name="description" content={`${name}'s Coding Portfolio`} />
-        <title>Github Portfolio</title>
-      </Head>
-      <div>
-        <div className="grid grid-cols-2 gap-3 pb-3">
-          <div className="paper col-span-2">
-            <h1 className="uppercase text-3xl">About me</h1>
-            Hi, I&apos;m am Alex Lavallee and I am current a student going to
-            Charles Wright Academy in Tacoma, WA and I am very interested in
-            computer science. The current languages that I am interested in
-            include C#, TypeScript, Python, and Swift. Some of my favorite
-            technologies with these langauges are Unity, NextJS, Flask, and
-            SwiftUI.
-          </div>
-          <div className="paper col-span-2 lg:col-span-1">
-            <h1 className="uppercase text-3xl">My Projects</h1>
-            <ul className="list-disc ml-4">
-              <li key="ContinuousIntegration">
-                <Link href="#ContinuousIntegration">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    ContinuousIntegration
-                  </a>
-                </Link>
-                : A Continuous Integration solution based in docker that can
-                follow a Directed Acyclic Graph of containers to allow for
-                complex multi-stage builds
-              </li>
-              <li key="sshca">
-                <Link href="#sshca">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    sshca
-                  </a>
-                </Link>
-                : SSH certificate authority using Typescript and Go to allow
-                secure temporary access to needed servers
-              </li>
-              <li key="Lemmios">
-                <Link href="#Lemmios">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    Lemmios
-                  </a>
-                </Link>
-                : A SwiftUI app for the social media site Lemmy
-              </li>
-              <li key="Lambda">
-                <Link href="#Lambda">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    Lambda
-                  </a>
-                </Link>
-                : Social media site using NextJS similar to Reddit
-              </li>
-              <li key="portfolio">
-                <Link href="#portfolio">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    portfolio
-                  </a>
-                </Link>
-                : If you&apos;ve already navigated around a little you might
-                have noticed that this website is featured inside itself
-              </li>
-              <li key="iCalParser">
-                <Link href="#iCalParser">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    iCalParser
-                  </a>
-                </Link>
-                : Utility to parse iCal files using swift
-              </li>
-              <li key="robocol">
-                <Link href="#robocol">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    robocol
-                  </a>
-                </Link>
-                : A typescript library to communicate with FTC robots
-              </li>
-              <li key="remoteftc">
-                <Link href="#remoteftc">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    remoteftc
-                  </a>
-                </Link>
-                : A web interface to control FTC robots with the option of
-                remote
-              </li>
-              <li key="AutomationGame">
-                <Link href="#AutomationGame">
-                  <a className="underline text-blue-600 hover:text-blue-800">
-                    AutomationGame
-                  </a>
-                </Link>
-                : Game made with Unity similar to Factorio
-              </li>
-            </ul>
-          </div>
-          <div className="paper col-span-2 lg:col-span-1">
-            <Collage />
+    <>
+      <Meta />
+
+      <section className="pb-16 pt-16 sm:pb-20 sm:pt-24">
+        <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+          <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden="true" />
+          Open to internships and SWE roles
+        </p>
+        <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
+          {site.name}
+        </h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-xl">
+          {site.pitch}
+        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={site.github}
+            rel="noreferrer"
+            className={`${buttonBase} bg-zinc-900 text-white hover:bg-zinc-700 dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-zinc-300`}
+          >
+            GitHub
+          </a>
+          <a
+            href={site.x}
+            rel="noreferrer"
+            className={`${buttonBase} border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800`}
+          >
+            X {site.xHandle}
+          </a>
+          <a
+            href={`mailto:${site.email}`}
+            className={`${buttonBase} border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800`}
+          >
+            Email me
+          </a>
+        </div>
+      </section>
+
+      <section id="projects" aria-labelledby="projects-heading" className="py-8">
+        <div className="mb-8 flex items-end justify-between gap-4">
+          <div>
+            <h2 id="projects-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+              Projects
+            </h2>
+            <p className="mt-2 text-zinc-600 dark:text-zinc-400">
+              A selection of things I&apos;ve built, from mobile apps to
+              smart contracts to systems tools.
+            </p>
           </div>
         </div>
-        {repos
-          .sort(
-            (a, b) =>
-              order.split(" ").indexOf(a.repo.name) -
-              order.split(" ").indexOf(b.repo.name)
-          )
-          .map((repo) => (
-            <>
-              <a id={repo.repo.name} />
-              <Project
-                key={repo.repo.name}
-                languages={repo.languages}
-                readme={repo.readme}
-                repo={repo.repo}
-              />
-            </>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {projects.map((project) => (
+            <ProjectCard key={project.repo} project={project} />
           ))}
-      </div>
-    </div>
+        </div>
+        <p className="mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+          There&apos;s more on{" "}
+          <a
+            className="font-medium text-indigo-700 underline underline-offset-4 dark:text-indigo-300"
+            href={`${site.github}?tab=repositories`}
+            rel="noreferrer"
+          >
+            my GitHub
+          </a>
+          .
+        </p>
+      </section>
+
+      <section id="about" aria-labelledby="about-heading" className="py-16">
+        <h2 id="about-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+          About
+        </h2>
+        <div className="mt-6 grid gap-10 lg:grid-cols-5">
+          <div className="space-y-4 text-base leading-relaxed text-zinc-700 dark:text-zinc-300 lg:col-span-3">
+            <p>
+              I&apos;m a CS and math dual major at Rensselaer Polytechnic
+              Institute (RPI). I contribute to{" "}
+              <a
+                className="font-medium text-indigo-700 underline underline-offset-4 dark:text-indigo-300"
+                href="https://github.com/Submitty/Submitty"
+                rel="noreferrer"
+              >
+                Submitty
+              </a>
+              , the open-source grading platform used by many universities,
+              where I work on the TA grading interface and on larger
+              architectural improvements.{" "}
+              <Link href="/blog/submitty">
+                <a className="font-medium text-indigo-700 underline underline-offset-4 dark:text-indigo-300">
+                  Read about my first year with it
+                </a>
+              </Link>
+              .
+            </p>
+            <p>
+              Outside of class I build things I find interesting: an iOS
+              client for Lemmy, zero-knowledge smart contracts, networking
+              tools in Go, and NixOS setups. I&apos;m especially interested in
+              AI, cryptography, and systems.
+            </p>
+            <p>
+              I&apos;m looking for internships and software engineering roles.
+              If you&apos;re hiring, I&apos;d love to hear from you.
+            </p>
+          </div>
+          <dl className="space-y-5 lg:col-span-2">
+            {skills.map((group) => (
+              <div key={group.group}>
+                <dt className="text-sm font-semibold uppercase tracking-wide text-zinc-500 dark:text-zinc-400">
+                  {group.group}
+                </dt>
+                <dd className="mt-2 flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-sm text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      <section
+        id="contact"
+        aria-labelledby="contact-heading"
+        className="rounded-2xl border border-zinc-200 bg-white p-8 dark:border-zinc-800 dark:bg-zinc-900 sm:p-10"
+      >
+        <h2 id="contact-heading" className="text-2xl font-bold tracking-tight sm:text-3xl">
+          Let&apos;s talk
+        </h2>
+        <p className="mt-3 max-w-xl text-zinc-600 dark:text-zinc-400">
+          I&apos;m looking for internships and SWE roles. The best way to
+          reach me is by email, and my DMs on X are open too.
+        </p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <a
+            href={`mailto:${site.email}`}
+            className={`${buttonBase} bg-indigo-600 text-white hover:bg-indigo-700`}
+          >
+            {site.email}
+          </a>
+          <a
+            href={site.x}
+            rel="noreferrer"
+            className={`${buttonBase} border border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-800`}
+          >
+            DM on X
+          </a>
+        </div>
+      </section>
+    </>
   );
 }
-export const getStaticProps: GetStaticProps<HomeProps> = async () => {
-  const { name, repos } = await getInfo();
 
-  return {
-    props: {
-      order: process.env.ORDER,
-      name,
-      repos: await Promise.all(
-        repos.map(async (repo) => await getRepoInfo(repo))
-      ),
-    },
-  };
-};
-
-Home.propTypes = {
-  name: PropTypes.string.isRequired,
-};
+export const getStaticProps: GetStaticProps<{ projects: Project[] }> = async () => ({
+  props: { projects: await withStars(projects) },
+});

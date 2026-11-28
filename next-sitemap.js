@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: "https://portfolio.lavallee.one",
+  siteUrl: "https://lavallee.one",
   generateRobotsTxt: true, // (optional)
   // ...other options
 };
