@@ -33,13 +33,6 @@ export default function Home({ projects }: { projects: Project[] }) {
             GitHub
           </a>
           <a
-            href={site.x}
-            rel="noreferrer"
-            className={`${buttonBase} border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800`}
-          >
-            X {site.xHandle}
-          </a>
-          <a
             href={`mailto:${site.email}`}
             className={`${buttonBase} border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800`}
           >
