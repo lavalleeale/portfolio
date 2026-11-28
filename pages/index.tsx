@@ -14,18 +14,11 @@ export default function Home({ projects }: { projects: Project[] }) {
       <Meta />
 
       <section className="pb-16 pt-16 sm:pb-20 sm:pt-24">
-        <p className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-sm font-medium text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
-          <span
-            className="h-2 w-2 rounded-full bg-emerald-500"
-            aria-hidden="true"
-          />
-          Open to internships and SWE roles
-        </p>
-        <h1 className="mt-6 text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
+        <h1 className="text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-6xl">
           {site.name}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-xl">
-          {site.pitch}
+          {site.pitch} Open to internships and SWE roles.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a
