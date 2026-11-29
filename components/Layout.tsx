@@ -61,6 +61,13 @@ export default function Layout({ children }: { children: ReactNode }) {
             </a>
             <a
               className="hover:text-zinc-900 dark:hover:text-zinc-50"
+              href={site.linkedin}
+              rel="noreferrer"
+            >
+              LinkedIn
+            </a>
+            <a
+              className="hover:text-zinc-900 dark:hover:text-zinc-50"
               href={site.x}
               rel="noreferrer"
             >

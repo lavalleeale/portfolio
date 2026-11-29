@@ -29,6 +29,13 @@ export default function Home({ projects }: { projects: Project[] }) {
             GitHub
           </a>
           <a
+            href={site.linkedin}
+            rel="noreferrer"
+            className={`${buttonBase} border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800`}
+          >
+            LinkedIn
+          </a>
+          <a
             href={`mailto:${site.email}`}
             className={`${buttonBase} border border-zinc-300 bg-white text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-50 dark:hover:bg-zinc-800`}
           >
@@ -158,6 +165,13 @@ export default function Home({ projects }: { projects: Project[] }) {
             className={`${buttonBase} bg-indigo-600 text-white hover:bg-indigo-700`}
           >
             {site.email}
+          </a>
+          <a
+            href={site.linkedin}
+            rel="noreferrer"
+            className={`${buttonBase} border border-zinc-300 text-zinc-900 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-50 dark:hover:bg-zinc-800`}
+          >
+            LinkedIn
           </a>
           <a
             href={site.x}
