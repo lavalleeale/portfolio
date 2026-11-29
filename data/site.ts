@@ -8,6 +8,7 @@ export const site = {
     "CS + math at RPI. I build iOS apps, zk smart contracts, NixOS setups, and open-source grading tools at Submitty.",
   email: "alexa@lavallee.one",
   github: "https://github.com/lavalleeale",
+  linkedin: "https://www.linkedin.com/in/alexander-lavallee/",
   x: "https://x.com/AlexLavallee7",
   xHandle: "@AlexLavallee7",
 };
