@@ -1,0 +1,5 @@
+{
+  "name": "portfolio",
+  "install": "[ ! -d '/agent/repos/portfolio' ] || cd '/agent/repos/portfolio' || exit $?\nyarn install --frozen-lockfile",
+  "start": "[ ! -d '/agent/repos/portfolio' ] || cd '/agent/repos/portfolio' || exit $?\nexec yarn dev --hostname 0.0.0.0 --port 3000"
+}
